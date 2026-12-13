@@ -382,6 +382,54 @@ $md_alt_tests['Integration registration leaves hooks unchanged without WooCommer
 	md_alt_assert_same( array(), $GLOBALS['md_alt_test_state']['filters'] );
 };
 
+$md_alt_tests['llms.txt uses index.md for homepage URLs on both generation paths'] = static function () {
+	$post            = md_alt_test_fixture( 'ordinary' );
+	$post->post_type = 'page';
+
+	$GLOBALS['md_alt_test_state']['posts'][ $post->ID ] = $post;
+
+	$integration  = new YoastLlmsTxt();
+	$presentation = (object) array(
+		'model' => (object) array(
+			'object_type'     => 'post',
+			'object_sub_type' => 'page',
+			'object_id'       => $post->ID,
+		),
+	);
+
+	foreach ( array( 'https://example.com', 'http://192.0.2.1', 'https://example.com/wordpress' ) as $home ) {
+		$GLOBALS['md_alt_test_state']['home_url'] = $home;
+
+		foreach ( array( $home, $home . '/' ) as $url ) {
+			md_alt_assert_same( $home . '/index.md', $integration->rewrite_canonical( $url, $presentation ), 'homepage canonical: ' . $url );
+			md_alt_assert_same( $home . '/index.md', $integration->rewrite_post_link( $url, $post->ID ), 'homepage permalink: ' . $url );
+		}
+	}
+};
+
+$md_alt_tests['llms.txt replaces supported permalink extensions on both generation paths'] = static function () {
+	$post = md_alt_test_fixture( 'ordinary' );
+
+	$GLOBALS['md_alt_test_state']['posts'][ $post->ID ] = $post;
+
+	$integration  = new YoastLlmsTxt();
+	$presentation = (object) array(
+		'model' => (object) array(
+			'object_type'     => 'post',
+			'object_sub_type' => 'post',
+			'object_id'       => $post->ID,
+		),
+	);
+
+	foreach ( array( '.html', '.htm', '.php', '.aspx', '.asp' ) as $extension ) {
+		$url      = 'https://example.com/post' . $extension;
+		$expected = 'https://example.com/post.md';
+
+		md_alt_assert_same( $expected, $integration->rewrite_canonical( $url, $presentation ), 'canonical extension: ' . $extension );
+		md_alt_assert_same( $expected, $integration->rewrite_post_link( $url, $post ), 'permalink extension: ' . $extension );
+	}
+};
+
 $md_alt_tests['llms.txt keeps HTML links for skipped posts on both generation paths'] = static function () {
 	$post = md_alt_test_fixture( 'ordinary' );
 	$GLOBALS['md_alt_test_state']['posts'][ $post->ID ] = $post;

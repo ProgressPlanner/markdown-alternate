@@ -54,6 +54,14 @@ function is_user_logged_in() {
 	return $GLOBALS['md_alt_test_state']['logged_in'];
 }
 
+if ( ! function_exists( 'home_url' ) ) {
+	function home_url( $path = '' ) {
+		$home = $GLOBALS['md_alt_test_state']['home_url'] ?? 'https://example.com';
+
+		return '' === $path ? $home : rtrim( $home, '/' ) . '/' . ltrim( $path, '/' );
+	}
+}
+
 function add_action( $tag, $callback, $priority = 10, $accepted_args = 1 ) {
 	add_filter( $tag, $callback, $priority, $accepted_args );
 }
