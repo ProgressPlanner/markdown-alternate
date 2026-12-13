@@ -11,6 +11,7 @@
 namespace MarkdownAlternate\Integration;
 
 use MarkdownAlternate\PostTypeSupport;
+use MarkdownAlternate\Router\UrlConverter;
 
 /**
  * Filters post URLs to .md during Yoast SEO's llms.txt generation.
@@ -109,7 +110,7 @@ class YoastLlmsTxt {
 			return $canonical;
 		}
 
-        return rtrim( $canonical, '/' ) . '.md';
+		return UrlConverter::convert_to_markdown_url( $canonical );
     }
 
     /**
@@ -132,7 +133,7 @@ class YoastLlmsTxt {
 			return $url;
 		}
 
-        return rtrim( $url, '/' ) . '.md';
+		return UrlConverter::convert_to_markdown_url( $url );
     }
 
 	/**
