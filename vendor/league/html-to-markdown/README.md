@@ -3,7 +3,7 @@ HTML To Markdown for PHP
 
 [![Latest Version](https://img.shields.io/packagist/v/league/html-to-markdown.svg?style=flat-square)](https://packagist.org/packages/league/html-to-markdown)
 [![Software License](http://img.shields.io/badge/license-MIT-brightgreen.svg?style=flat-square)](LICENSE)
-[![Build Status](https://img.shields.io/github/workflow/status/thephpleague/html-to-markdown/Tests/master.svg?style=flat-square)](https://github.com/thephpleague/html-to-markdown/actions?query=workflow%3ATests+branch%3Amaster)
+[![Build Status](https://img.shields.io/github/actions/workflow/status/thephpleague/html-to-markdown/tests.yml?branch=master&style=flat-square)](https://github.com/thephpleague/html-to-markdown/actions?query=workflow%3ATests+branch%3Amaster)
 [![Coverage Status](https://img.shields.io/scrutinizer/coverage/g/thephpleague/html-to-markdown.svg?style=flat-square)](https://scrutinizer-ci.com/g/thephpleague/html-to-markdown/code-structure)
 [![Quality Score](https://img.shields.io/scrutinizer/g/thephpleague/html-to-markdown.svg?style=flat-square)](https://scrutinizer-ci.com/g/thephpleague/html-to-markdown)
 [![Total Downloads](https://img.shields.io/packagist/dt/league/html-to-markdown.svg?style=flat-square)](https://packagist.org/packages/league/html-to-markdown)
@@ -61,7 +61,8 @@ The included `demo` directory contains an HTML->Markdown conversion form to try 
 
 ### Conversion options
 
-By default, HTML To Markdown preserves HTML tags without Markdown equivalents, like `<span>` and `<div>`.
+> [!CAUTION]  
+> By default, this library preserves HTML tags without Markdown equivalents, like `<span>`, `<div>`, `<iframe>`, `<script>`, etc. If you will be parsing untrusted input from users, **please consider setting the `strip_tags` and/or `remove_nodes` options** documented below, and also using a library (like [HTML Purifier](https://github.com/ezyang/htmlpurifier)) to provide additional HTML filtering.
 
 To strip HTML tags that don't have a Markdown equivalent while preserving the content inside them, set `strip_tags` to true, like this:
 
@@ -99,7 +100,7 @@ By default, all comments are stripped from the content. To preserve them, use th
 $converter = new HtmlConverter(array('preserve_comments' => true));
 
 $html = '<span>Turnips!</span><!-- Monkeys! -->';
-$markdown = $converter->convert($html); // $markdown now contains "Turnips!<!-- Monkeys! -->"
+$markdown = $converter->convert($html); // $markdown now contains "<span>Turnips!</span><!-- Monkeys! -->"
 ```
 
 To preserve only specific comments, set `preserve_comments` with an array of strings, like this:
@@ -108,7 +109,7 @@ To preserve only specific comments, set `preserve_comments` with an array of str
 $converter = new HtmlConverter(array('preserve_comments' => array('Eggs!')));
 
 $html = '<span>Turnips!</span><!-- Monkeys! --><!-- Eggs! -->';
-$markdown = $converter->convert($html); // $markdown now contains "Turnips!<!-- Eggs! -->"
+$markdown = $converter->convert($html); // $markdown now contains "<span>Turnips!</span><!-- Eggs! -->"
 ```
 
 By default, placeholder links are preserved. To strip the placeholder links, use the `strip_placeholder_links` option, like this:
@@ -122,7 +123,7 @@ $markdown = $converter->convert($html); // $markdown now contains "Github"
 
 ### Style options
 
-By default bold tags are converted using the asterisk syntax, and italic tags are converted using the underlined syntax. Change these by using the `bold_style` and `italic_style` options.
+By default both bold and italic tags are converted using the asterisk syntax. Change these by using the `bold_style` and `italic_style` options.
 
 ```php
 $converter = new HtmlConverter();
@@ -156,11 +157,11 @@ By default, `a` tags are converted to the easiest possible link syntax, i.e. if 
 $converter = new HtmlConverter();
 $html = '<p><a href="https://thephpleague.com">https://thephpleague.com</a></p>';
 
-$converter->getConfig()->setOption('use_autolinks', true);
+$converter->getConfig()->setOption('use_autolinks', true); // default
 $markdown = $converter->convert($html); // $markdown now contains "<https://thephpleague.com>"
 
-$converter->getConfig()->setOption('use_autolinks', false); // default
-$markdown = $converter->convert($html); // $markdown now contains "[https://google.com](https://google.com)"
+$converter->getConfig()->setOption('use_autolinks', false);
+$markdown = $converter->convert($html); // $markdown now contains "[https://thephpleague.com](https://thephpleague.com)"
 ```
 
 ### Passing custom Environment object

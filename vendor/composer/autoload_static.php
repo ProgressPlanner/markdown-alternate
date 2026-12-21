@@ -11,22 +11,22 @@ class ComposerStaticInit30105965ef2b463e5c24db4489fbe8a0
     );
 
     public static $prefixLengthsPsr4 = array (
-        'M' =>
+        'M' => 
         array (
             'MarkdownAlternate\\' => 18,
         ),
-        'L' =>
+        'L' => 
         array (
             'League\\HTMLToMarkdown\\' => 22,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'MarkdownAlternate\\' =>
+        'MarkdownAlternate\\' => 
         array (
             0 => __DIR__ . '/../..' . '/src',
         ),
-        'League\\HTMLToMarkdown\\' =>
+        'League\\HTMLToMarkdown\\' => 
         array (
             0 => __DIR__ . '/..' . '/league/html-to-markdown/src',
         ),
@@ -34,6 +34,7 @@ class ComposerStaticInit30105965ef2b463e5c24db4489fbe8a0
 
     public static $classMap = array (
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
+        'League\\HTMLToMarkdown\\Backticks' => __DIR__ . '/..' . '/league/html-to-markdown/src/Backticks.php',
         'League\\HTMLToMarkdown\\Coerce' => __DIR__ . '/..' . '/league/html-to-markdown/src/Coerce.php',
         'League\\HTMLToMarkdown\\Configuration' => __DIR__ . '/..' . '/league/html-to-markdown/src/Configuration.php',
         'League\\HTMLToMarkdown\\ConfigurationAwareInterface' => __DIR__ . '/..' . '/league/html-to-markdown/src/ConfigurationAwareInterface.php',
@@ -60,13 +61,28 @@ class ComposerStaticInit30105965ef2b463e5c24db4489fbe8a0
         'League\\HTMLToMarkdown\\Environment' => __DIR__ . '/..' . '/league/html-to-markdown/src/Environment.php',
         'League\\HTMLToMarkdown\\HtmlConverter' => __DIR__ . '/..' . '/league/html-to-markdown/src/HtmlConverter.php',
         'League\\HTMLToMarkdown\\HtmlConverterInterface' => __DIR__ . '/..' . '/league/html-to-markdown/src/HtmlConverterInterface.php',
+        'League\\HTMLToMarkdown\\LineStart' => __DIR__ . '/..' . '/league/html-to-markdown/src/LineStart.php',
+        'League\\HTMLToMarkdown\\LinkSyntax' => __DIR__ . '/..' . '/league/html-to-markdown/src/LinkSyntax.php',
+        'League\\HTMLToMarkdown\\NoBreakSpaces' => __DIR__ . '/..' . '/league/html-to-markdown/src/NoBreakSpaces.php',
         'League\\HTMLToMarkdown\\PreConverterInterface' => __DIR__ . '/..' . '/league/html-to-markdown/src/PreConverterInterface.php',
+        'League\\HTMLToMarkdown\\PrecedingMarkdown' => __DIR__ . '/..' . '/league/html-to-markdown/src/PrecedingMarkdown.php',
+        'League\\HTMLToMarkdown\\RawHtml' => __DIR__ . '/..' . '/league/html-to-markdown/src/RawHtml.php',
+        'League\\HTMLToMarkdown\\SiblingPositionCache' => __DIR__ . '/..' . '/league/html-to-markdown/src/SiblingPositionCache.php',
+        'MarkdownAlternate\\Converter\\EmbedConverter' => __DIR__ . '/../..' . '/src/Converter/EmbedConverter.php',
+        'MarkdownAlternate\\Converter\\ImageConverter' => __DIR__ . '/../..' . '/src/Converter/ImageConverter.php',
         'MarkdownAlternate\\Converter\\MarkdownConverter' => __DIR__ . '/../..' . '/src/Converter/MarkdownConverter.php',
         'MarkdownAlternate\\Discovery\\AlternateLinkHandler' => __DIR__ . '/../..' . '/src/Discovery/AlternateLinkHandler.php',
+        'MarkdownAlternate\\Integration\\WooCommerce' => __DIR__ . '/../..' . '/src/Integration/WooCommerce.php',
+        'MarkdownAlternate\\Integration\\YoastLlmsTxt' => __DIR__ . '/../..' . '/src/Integration/YoastLlmsTxt.php',
+        'MarkdownAlternate\\Output\\CachePolicy' => __DIR__ . '/../..' . '/src/Output/CachePolicy.php',
         'MarkdownAlternate\\Output\\ContentRenderer' => __DIR__ . '/../..' . '/src/Output/ContentRenderer.php',
+        'MarkdownAlternate\\Output\\MarkdownDocument' => __DIR__ . '/../..' . '/src/Output/MarkdownDocument.php',
+        'MarkdownAlternate\\Output\\TermRenderer' => __DIR__ . '/../..' . '/src/Output/TermRenderer.php',
         'MarkdownAlternate\\Plugin' => __DIR__ . '/../..' . '/src/Plugin.php',
+        'MarkdownAlternate\\PostTypeSupport' => __DIR__ . '/../..' . '/src/PostTypeSupport.php',
         'MarkdownAlternate\\Router\\RewriteHandler' => __DIR__ . '/../..' . '/src/Router/RewriteHandler.php',
         'MarkdownAlternate\\Router\\UrlConverter' => __DIR__ . '/../..' . '/src/Router/UrlConverter.php',
+        'MarkdownAlternate\\TaxonomySupport' => __DIR__ . '/../..' . '/src/TaxonomySupport.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
