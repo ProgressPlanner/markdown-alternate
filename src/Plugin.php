@@ -61,15 +61,38 @@ class Plugin {
         $this->discovery = new AlternateLinkHandler();
         $this->discovery->register();
 
-        PucFactory::buildUpdateChecker(
-            'https://github.com/ProgressPlanner/markdown-alternate/',
-            MARKDOWN_ALTERNATE_FILE,
-            'markdown-alternate'
-        );
+		if ( self::should_load_update_checker() ) {
+			PucFactory::buildUpdateChecker(
+				'https://github.com/ProgressPlanner/markdown-alternate/',
+				MARKDOWN_ALTERNATE_FILE,
+				'markdown-alternate'
+			);
+		}
 
         add_action( 'plugins_loaded', [ $this, 'register_integrations' ] );
 		add_action( 'init', array( $this, 'load_translations' ) );
     }
+
+	/**
+	 * Whether to build the GitHub update checker on this request.
+	 *
+	 * The checker loads on every request by default, as the update checker
+	 * library recommends, so management tools outside wp-admin see updates.
+	 * Sites that update only from wp-admin, cron or WP-CLI can return false for
+	 * other requests from a must-use plugin, which keeps the checker's classes
+	 * off front-end page views. The plugin file builds the checker when it
+	 * loads, so a filter added by a regular plugin or theme is too late.
+	 *
+	 * @return bool
+	 */
+	public static function should_load_update_checker(): bool {
+		/**
+		 * Filters whether the GitHub update checker loads on this request.
+		 *
+		 * @param bool $load Default true.
+		 */
+		return (bool) apply_filters( 'markdown_alternate_load_update_checker', true );
+	}
 
 	/**
 	 * Register bundled translations once WordPress has initialized.

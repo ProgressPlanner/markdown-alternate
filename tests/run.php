@@ -382,6 +382,18 @@ $md_alt_tests['Integration registration leaves hooks unchanged without WooCommer
 	md_alt_assert_same( array(), $GLOBALS['md_alt_test_state']['filters'] );
 };
 
+$md_alt_tests['Update checker loads by default and a filter can skip it'] = static function () {
+	md_alt_test_reset();
+	md_alt_assert_same( true, \MarkdownAlternate\Plugin::should_load_update_checker(), 'default' );
+	add_filter(
+		'markdown_alternate_load_update_checker',
+		static function () {
+			return false;
+		}
+	);
+	md_alt_assert_same( false, \MarkdownAlternate\Plugin::should_load_update_checker(), 'filtered off' );
+};
+
 $md_alt_tests['llms.txt keeps HTML links for skipped posts on both generation paths'] = static function () {
 	$post = md_alt_test_fixture( 'ordinary' );
 	$GLOBALS['md_alt_test_state']['posts'][ $post->ID ] = $post;
