@@ -6,6 +6,8 @@
  */
 
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals, Squiz.Commenting, WordPress.WP.AlternativeFunctions.json_encode_json_encode, WordPress.Security.EscapeOutput.OutputNotEscaped
+// Request doubles declare a class and global WordPress functions in one CLI fixture.
+// phpcs:disable WordPress.Files.FileName, Universal.Files.SeparateFunctionsFromOO, Generic.CodeAnalysis.UnusedFunctionParameter.Found
 
 require __DIR__ . '/bootstrap.php';
 require dirname( __DIR__ ) . '/vendor/autoload.php';
@@ -39,14 +41,15 @@ function esc_url_raw( $value ) {
 	return $value;
 }
 
-$posts = array();
-foreach ( array( 5, 7 ) as $id ) {
-	$posts[ $id ]              = md_alt_test_fixture( 'ordinary' );
-	$posts[ $id ]->ID          = $id;
-	$posts[ $id ]->post_status = 'publish';
+$md_alt_posts = array();
+foreach ( array( 5, 7 ) as $md_alt_id ) {
+	$md_alt_posts[ $md_alt_id ]              = md_alt_test_fixture( 'ordinary' );
+	$md_alt_posts[ $md_alt_id ]->ID          = $md_alt_id;
+	$md_alt_posts[ $md_alt_id ]->post_status = 'publish';
 }
-$GLOBALS['md_alt_test_state']['posts'] = $posts;
+$GLOBALS['md_alt_test_state']['posts'] = $md_alt_posts;
+
 $_SERVER['REQUEST_URI'] = $argv[2];
-$wp                     = new WP();
-( new \MarkdownAlternate\Router\RewriteHandler() )->parse_markdown_url( $wp );
-echo json_encode( $wp->query_vars );
+$md_alt_wp              = new WP();
+( new \MarkdownAlternate\Router\RewriteHandler() )->parse_markdown_url( $md_alt_wp );
+echo json_encode( $md_alt_wp->query_vars );

@@ -134,7 +134,7 @@ class RewriteHandler {
 		}
 
         // Handle /index.md - could be front page or a page with slug "index"
-        if ($relative === 'index') {
+		if ( 'index' === $relative ) {
             // First try to resolve as a regular page with slug "index"
             $clean_url = home_url('/index');
             $post_id   = url_to_postid($clean_url);
@@ -156,7 +156,7 @@ class RewriteHandler {
             $post_id = 0;
 
             foreach ($extensions_to_try as $ext) {
-                $clean_url = home_url('/' . $relative . $ext);
+				$clean_url = home_url( '/' . $relative . $ext );
                 $post_id   = url_to_postid($clean_url);
 
                 if ($post_id) {
