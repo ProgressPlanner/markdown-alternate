@@ -126,8 +126,15 @@ class RewriteHandler {
 
         $path_without_md = $matches[1];
 
+		// The path inside the site, without the home URL's own path (a subdirectory or a language folder).
+		$relative  = $path_without_md;
+		$home_path = trim( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ), '/' );
+		if ( $home_path && str_starts_with( $relative, $home_path . '/' ) ) {
+			$relative = substr( $relative, strlen( $home_path ) + 1 );
+		}
+
         // Handle /index.md - could be front page or a page with slug "index"
-        if ($path_without_md === 'index') {
+        if ($relative === 'index') {
             // First try to resolve as a regular page with slug "index"
             $clean_url = home_url('/index');
             $post_id   = url_to_postid($clean_url);
@@ -149,7 +156,7 @@ class RewriteHandler {
             $post_id = 0;
 
             foreach ($extensions_to_try as $ext) {
-                $clean_url = home_url('/' . $path_without_md . $ext);
+                $clean_url = home_url('/' . $relative . $ext);
                 $post_id   = url_to_postid($clean_url);
 
                 if ($post_id) {
